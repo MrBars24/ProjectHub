@@ -1,0 +1,67 @@
+# ========================================
+# LARAVEL BACKEND IGNORES
+# ========================================
+/vendor/
+/node_modules/
+public/hot
+public/storage
+storage/*.key
+.env
+.env.backup
+.phpunit.result.cache
+docker-data/
+auth.json
+
+# Laravel specific logs and caches
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+bootstrap/cache/*.php
+
+# ========================================
+# VUE / FRONTEND IGNORES
+# ========================================
+# If your frontend is inside a subdirectory (e.g., /frontend),
+# these will target it globally or specifically:
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# General Node / Vite
+.npm
+.eslintcache
+.vite/
+
+# ========================================
+# DOCKER & ENVIRONMENT
+# ========================================
+.dockerignore
+docker-compose.override.yml
+
+# ========================================
+# OS & IDE FILES
+# ========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors & IDEs (VS Code, PhpStorm, etc.)
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.log

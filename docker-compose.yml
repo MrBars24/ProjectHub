@@ -1,0 +1,65 @@
+services:
+  app:
+    build:
+      context: ./backend/docker/8.4
+      dockerfile: Dockerfile
+      args:
+        user: laravel
+        uid: 1000
+    image: laravel-app
+    container_name: laravel-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - fullstack-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: laravel-backend-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./backend/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - fullstack-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: laravel-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - fullstack-network
+
+  frontend:
+    image: node:20-alpine
+    container_name: vue-frontend-app
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173" # Vite development server port
+    command: npm run dev -- --host
+    networks:
+      - fullstack-network
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  fullstack-network:
+    driver: bridge
