@@ -44,12 +44,16 @@ services:
       - fullstack-network
 
   frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     image: node:20-alpine
     container_name: vue-frontend-app
     restart: unless-stopped
     working_dir: /app
     volumes:
       - ./frontend:/app
+      - /app/node_modules
     ports:
       - "5173:5173" # Vite development server port
     command: npm run dev -- --host

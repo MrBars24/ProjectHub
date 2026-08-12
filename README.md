@@ -59,7 +59,6 @@ docker compose up -d --build
 ```
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
-docker compose exec app php artisan passport:install
 ```
 
 ### 5. Run Database Migrations & Seeders
@@ -67,7 +66,17 @@ docker compose exec app php artisan passport:install
 docker compose exec app php artisan migrate --seed
 ```
 
-### 6. Running Tests
+### 6. Run passport install
+```
+docker compose exec app php artisan passport:install
+```
+
+Note: If passport:install still tries to publish migrations, you can bypass file generation entirely by running components individually:
+```
+docker compose exec app php artisan passport:keys
+```
+
+### 7. Running Tests
 ```
 docker compose exec app php artisan test
 ```
