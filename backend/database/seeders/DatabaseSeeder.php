@@ -18,6 +18,15 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        // Automatically create passport keys and personal client if they don't exist
+        if (!\Laravel\Passport\Client::where('personal_access_client', true)->exists()) {
+            Artisan::call('passport:client', [
+                '--personal' => true,
+                '--name' => config('app.name') . ' Personal Access Client',
+                '--no-interaction' => true,
+            ]);
+        }
+
         User::firstOrCreate(
             ['email' => 'test@example.com'],
             [
